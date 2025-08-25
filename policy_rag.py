@@ -21,14 +21,6 @@ Context:{context}
 )
 user_message = HumanMessagePromptTemplate.from_template("{question}")
 
-
-system_prompt = """
-You are a company policy Q&A bot
-Use the given context to answer the question.
-If you're unsure or coundn't fint the context, say that you don't know and tell the user to contact the HR.
-Keep it concise, 3 sentences max.
-If you need context use get_context tool
-"""
 prompt = ChatPromptTemplate.from_messages([system_message, user_message])
 
 retriever = get_retreiver()
